@@ -7,6 +7,7 @@ import { Notice, PageState } from '../ui.jsx'
 const cards = [
   ['publications', 'Publicações', FileText, 'neutral'],
   ['views', 'Visualizações', Eye, 'blue'],
+  ['reach', 'Alcance', Users, 'violet'],
   ['likes', 'Curtidas', Heart, 'rose'],
   ['shares', 'Compartilhamentos', Share2, 'violet'],
   ['clicks', 'Cliques', MousePointer2, 'cyan'],
@@ -38,6 +39,7 @@ export default function DashboardPage() {
     <PageState loading={loading} error={error}>
       {!hasTotals && monthly.length === 0 ? <Notice>O dashboard ainda não tem publicações ou métricas para exibir. Os dados aparecerão quando existirem registros na API.</Notice> : (
         <div className="dashboard-content">
+          {data?.data_sources?.simulated_publications > 0 && <Notice tone="warn">{number(data.data_sources.simulated_publications)} publicações têm dados demonstrativos. Considere isso ao interpretar os totais do dashboard.</Notice>}
           <div className="metric-grid">
             {cards.map(([key, label, Icon, tone]) => (
               <article className="metric-card" key={key}>
@@ -49,13 +51,14 @@ export default function DashboardPage() {
             ))}
           </div>
           <section className="panel chart-panel">
-            <div className="panel-heading"><div><h2>Desempenho mensal</h2><p>Totais agrupados pelo mês de publicação.</p></div><div className="chart-legend"><span><i className="legend-dot legend-views" />Visualizações</span><span><i className="legend-dot legend-clicks" />Cliques</span><span><i className="legend-dot legend-downloads" />Downloads</span></div></div>
+            <div className="panel-heading"><div><h2>Desempenho mensal</h2><p>Totais agrupados pelo mês de publicação.</p></div><div className="chart-legend"><span><i className="legend-dot legend-views" />Visualizações</span><span><i className="legend-dot legend-reach" />Alcance</span><span><i className="legend-dot legend-clicks" />Cliques</span><span><i className="legend-dot legend-downloads" />Downloads</span></div></div>
             {monthly.length ? <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><LineChart data={monthly} margin={{ top: 12, right: 12, left: -12, bottom: 0 }}>
               <CartesianGrid stroke="#edf1f5" vertical={false} />
               <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: '#8a97a8', fontSize: 12 }} />
               <YAxis axisLine={false} tickLine={false} tick={{ fill: '#8a97a8', fontSize: 11 }} tickFormatter={(value) => number(value)} />
               <Tooltip formatter={(value, name) => [number(value), ({ views: 'Visualizações', clicks: 'Cliques', downloads: 'Downloads' })[name] || name]} labelFormatter={(_, payload) => payload?.[0]?.payload?.month || ''} contentStyle={{ borderRadius: 12, borderColor: '#e8edf2', boxShadow: '0 8px 24px #172b4d12' }} />
               <Line type="monotone" dataKey="views" name="views" stroke="#1b78cb" strokeWidth={2.5} dot={{ r: 3, fill: '#1b78cb' }} activeDot={{ r: 5 }} />
+              <Line type="monotone" dataKey="reach" name="reach" stroke="#8870c9" strokeWidth={2.5} dot={{ r: 3, fill: '#8870c9' }} />
               <Line type="monotone" dataKey="clicks" name="clicks" stroke="#21b8c5" strokeWidth={2.5} dot={{ r: 3, fill: '#21b8c5' }} />
               <Line type="monotone" dataKey="downloads" name="downloads" stroke="#61b47d" strokeWidth={2.5} dot={{ r: 3, fill: '#61b47d' }} />
             </LineChart></ResponsiveContainer></div> : <div className="chart-empty"><Activity size={21} /><span>A API não retornou uma série mensal.</span></div>}

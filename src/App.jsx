@@ -13,6 +13,7 @@ const IntelligencePage = lazy(() => import('./pages/AnalyticsPages.jsx').then((m
 const ReportsPage = lazy(() => import('./pages/AnalyticsPages.jsx').then((module) => ({ default: module.ReportsPage })))
 const AssistantPage = lazy(() => import('./pages/AssistantPage.jsx'))
 const PresentationPage = lazy(() => import('./pages/PresentationPage.jsx'))
+const ContentLabPage = lazy(() => import('./pages/ContentLabPage.jsx'))
 
 function Protected({ children }) {
   const { user, loading } = useAuth()
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="reports" element={<ReportsPage />} />
           <Route path="assistant" element={<AssistantPage />} />
           <Route path="presentation" element={<PresentationPage />} />
+          <Route path="content-lab" element={<ContentLabPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

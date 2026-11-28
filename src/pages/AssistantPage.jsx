@@ -50,7 +50,7 @@ export default function AssistantPage() {
           <span className="assistant-icon"><Sparkles size={19} /></span>
           <div>
             <h2>Converse com seus dados</h2>
-            <p>Faça uma pergunta sobre os dados agregados da sua conta.</p>
+            <p>Pergunte sobre temas, formatos, legendas e conversões registradas.</p>
           </div>
         </div>
 
@@ -85,7 +85,7 @@ export default function AssistantPage() {
             maxLength={2000}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            placeholder="Ex.: Como estão os resultados agregados das minhas campanhas?"
+            placeholder="Ex.: Quais temas e formatos tiveram mais usuários ativos? Há termos de legenda associados a mais cadastros?"
             aria-describedby="assistant-message-count"
             required
           />
@@ -98,7 +98,7 @@ export default function AssistantPage() {
         </form>
       </div>
       <Notice>
-        O assistente responde com base apenas nos dados agregados da sua conta. Ele não altera campanhas nem publicações.
+        O assistente recebe sua pergunta e dados agregados da conta, sem títulos ou legendas de publicações. Não inclua dados pessoais na pergunta. As comparações são descritivas, não provam causalidade nem atribuem ativações sem instrumentação do app.
       </Notice>
     </section>
   )

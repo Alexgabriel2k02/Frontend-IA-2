@@ -5,7 +5,7 @@ import { Notice, PageState } from '../ui.jsx'
 
 const number = (value) => new Intl.NumberFormat('pt-BR').format(value ?? 0)
 const percent = (fraction) => fraction == null ? '—' : `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 }).format(fraction * 100)}%`
-const stageLabels = { views: 'Visualizações', clicks: 'Cliques', downloads: 'Downloads', signups: 'Cadastros', active_users: 'Usuários ativos' }
+const stageLabels = { views: 'Alcance / visualizações', clicks: 'Cliques', downloads: 'Downloads', signups: 'Cadastros', active_users: 'Usuários ativos' }
 const groupLabels = { campaign: 'Campanha', format: 'Formato', theme: 'Tema' }
 const formatLabel = (value) => ({ reels: 'Reels', carousel: 'Carrossel', image: 'Imagem' })[value] || value
 
@@ -59,7 +59,18 @@ export function IntelligencePage() {
   const columns = by === 'campaign'
     ? [['campaign_name', 'Campanha'], ['publications', 'Publicações']]
     : [[by, groupLabels[by]], ['publications', 'Publicações']]
-  columns.push(['views', 'Visualizações'], ['downloads', 'Downloads'], ['download_rate', 'Taxa de downloads'], ['engagement_rate', 'Taxa de interação'])
+  columns.push(
+    ['reach', 'Alcance'],
+    ['views', 'Visualizações'],
+    ['clicks', 'Cliques'],
+    ['downloads', 'Downloads'],
+    ['signups', 'Cadastros'],
+    ['active_users', 'Usuários ativos'],
+    ['click_rate', 'Cliques / exposição'],
+    ['signup_rate', 'Cadastros / downloads'],
+    ['activation_rate', 'Ativos / cadastros'],
+    ['active_user_rate', 'Ativos / exposição'],
+  )
 
   return (
     <div className="intelligence-content">
@@ -69,7 +80,7 @@ export function IntelligencePage() {
           <div className="recommendation-grid">{cards.map((item, index) => <article className="recommendation-card" key={`${item.type}-${index}`}>
             <span className="recommendation-type"><Lightbulb size={14} /> {item.type?.replaceAll('_', ' ')}</span>
             <p>{item.message}</p>
-            {item.evidence && <div className="evidence-grid">{Object.entries(item.evidence).map(([key, value]) => <div className="evidence-item" key={key}><span>{({ format: 'Formato', theme: 'Tema', publications: 'Publicações', views: 'Visualizações', downloads: 'Downloads', download_rate: 'Taxa de downloads' })[key] || key}</span><strong>{key === 'format' ? formatLabel(value) : key === 'download_rate' ? percent(value) : typeof value === 'number' ? number(value) : value}</strong></div>)}</div>}
+            {item.evidence && <div className="evidence-grid">{Object.entries(item.evidence).map(([key, value]) => <div className="evidence-item" key={key}><span>{({ format: 'Formato', theme: 'Tema', publications: 'Publicações', exposures: 'Exposições', downloads: 'Downloads', download_rate: 'Taxa de downloads' })[key] || key}</span><strong>{key === 'format' ? formatLabel(value) : key === 'download_rate' ? percent(value) : typeof value === 'number' ? number(value) : value}</strong></div>)}</div>}
           </article>)}</div>
         </PageState>
         {recommendations?.note && <div className="notice notice-info"><Info size={16} /><span>{recommendations.note}</span></div>}
@@ -81,7 +92,7 @@ export function IntelligencePage() {
           <div className="table-scroll"><table className="data-table comparison-table"><thead><tr>{columns.map(([key, label]) => <th key={key}>{label.toUpperCase()}</th>)}</tr></thead><tbody>
             {breakdown.map((row, index) => <tr key={`${row[by] || row.campaign_id || index}-${index}`}>{columns.map(([key]) => <td key={key}>{key.endsWith('_rate') ? percent(row[key]) : key === 'format' ? formatLabel(row[key]) : key === 'campaign_name' ? <strong>{row[key]}</strong> : numberOrText(row[key])}</td>)}</tr>)}
           </tbody></table></div>
-          <div className="table-footer"><span>{breakdown.length} {breakdown.length === 1 ? 'grupo' : 'grupos'}</span><span>Sem classificação causal</span></div>
+          <div className="table-footer"><span>{breakdown.length} {breakdown.length === 1 ? 'grupo' : 'grupos'}</span><span>Taxas agregadas e descritivas</span></div>
         </PageState>
       </section>
     </div>

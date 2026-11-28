@@ -96,7 +96,7 @@ export default function PresentationPage() {
         <div className="presentation-intro">
           <span className="presentation-icon"><Wifi size={20} /></span>
           <div>
-            <h2>Abra o Nexora no celular</h2>
+            <h2>Abra o GFT Analyst no celular</h2>
             <p>Escaneie o QR code com a câmera do celular para abrir esta página.</p>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function PresentationPage() {
           <div className="presentation-share">
             <div className="presentation-qr" aria-label="QR code para abrir o frontend no celular">
               <QrCodeErrorBoundary key={shareUrl}>
-                <QRCodeSVG value={shareUrl} size={280} level="H" bgColor="#ffffff" fgColor="#10233f" title="QR code para abrir o Nexora no celular" />
+                <QRCodeSVG value={shareUrl} size={280} level="H" bgColor="#ffffff" fgColor="#10233f" title="QR code para abrir o GFT Analyst no celular" />
               </QrCodeErrorBoundary>
             </div>
             <label className="presentation-url-label" htmlFor="presentation-url">Endereço para abrir no celular</label>

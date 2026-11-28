@@ -8,18 +8,18 @@ function AuthFrame({ children, eyebrow, title, description }) {
     <main className="auth-page">
       <div className="auth-decoration"><div className="auth-orb auth-orb-one" /><div className="auth-orb auth-orb-two" /></div>
       <section className="auth-brand-panel">
-        <div className="brand-lockup auth-brand"><div className="brand-mark">N</div><div className="brand-name">Nexora <span>AI</span><small>ANALYTICS</small></div></div>
+        <div className="brand-lockup auth-brand"><div className="brand-mark">G</div><div className="brand-name">GFT <span>Analyst</span><small>ANALYTICS</small></div></div>
         <div className="auth-brand-content">
           <div className="auth-icon"><BarChart3 size={23} /></div>
           <p>ANALYTICS · PERFORMANCE · CLAREZA</p>
           <h2>Dados que ajudam<br />a decidir melhor.</h2>
           <span>Acompanhe campanhas e publicações com os dados do seu workspace.</span>
         </div>
-        <div className="auth-footer"><span>© Nexora AI</span><span>Analytics workspace</span></div>
+        <div className="auth-footer"><span>© GFT Analyst</span><span>Analytics workspace</span></div>
       </section>
       <section className="auth-form-panel">
         <div className="auth-form-wrap">
-          <div className="auth-mobile-brand"><span className="brand-mark">N</span><strong>Nexora <i>AI</i></strong></div>
+          <div className="auth-mobile-brand"><span className="brand-mark">G</span><strong>GFT <i>Analyst</i></strong></div>
           <p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="auth-description">{description}</p>
           {children}
         </div>

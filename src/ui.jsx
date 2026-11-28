@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
-  Activity, BarChart3, Bot, ChevronDown, ChevronRight, Download, FileText,
+  Activity, BarChart3, Bot, ChevronDown, ChevronRight, Download, FileText, FlaskConical,
   LayoutDashboard, Lightbulb, LogOut, Menu, Megaphone, Users, X,
   Presentation,
 } from 'lucide-react'
@@ -16,6 +16,7 @@ const navigation = [
   { to: '/reports', label: 'Relatórios', icon: BarChart3 },
   { to: '/assistant', label: 'Assistente IA', icon: Bot },
   { to: '/presentation', label: 'Apresentação', icon: Presentation },
+  { to: '/content-lab', label: 'Laboratório de conteúdo', icon: FlaskConical },
 ]
 
 const titles = {
@@ -27,6 +28,7 @@ const titles = {
   '/reports': ['Relatórios', 'Exporte os dados de publicações da sua conta.'],
   '/assistant': ['Assistente IA', 'Faça perguntas sobre os dados agregados da sua conta.'],
   '/presentation': ['Apresentação', 'Compartilhe o acesso ao frontend pelo celular.'],
+  '/content-lab': ['Laboratório de conteúdo', 'Analise publicações e crie variações e experimentos de legendas.'],
 }
 
 export function ProtectedLayout() {
@@ -34,15 +36,15 @@ export function ProtectedLayout() {
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
-  const [title, subtitle] = titles[location.pathname] || ['Nexora AI', 'Analytics']
+  const [title, subtitle] = titles[location.pathname] || ['GFT Analyst', 'Analytics']
 
   return (
     <div className="app-shell">
       {open && <button className="sidebar-backdrop" aria-label="Fechar menu" onClick={() => setOpen(false)} />}
       <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
-          <div className="brand-mark">N</div>
-          <div className="brand-name">Nexora <span>AI</span><small>ANALYTICS</small></div>
+          <div className="brand-mark">G</div>
+          <div className="brand-name">GFT <span>Analyst</span><small>ANALYTICS</small></div>
           <button className="icon-button mobile-close" onClick={() => setOpen(false)} aria-label="Fechar menu"><X size={19} /></button>
         </div>
         <div className="workspace-label">WORKSPACE</div>
@@ -75,7 +77,7 @@ export function ProtectedLayout() {
           </div>
         </header>
         <main className="page-content">
-          <div className="page-heading"><div><p className="eyebrow">NEXORA ANALYTICS</p><h1>{title}</h1><p className="page-subtitle">{subtitle}</p></div></div>
+          <div className="page-heading"><div><p className="eyebrow">GFT ANALYST</p><h1>{title}</h1><p className="page-subtitle">{subtitle}</p></div></div>
           <Outlet />
         </main>
       </div>
