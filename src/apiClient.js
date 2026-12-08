@@ -143,6 +143,7 @@ export function createApiClient(baseUrl, {
     assistantChat: (message) => request('/assistant/chat', {
       method: 'POST',
       body: { message },
+      timeoutMs: 30000,
     }),
     async downloadCsv() {
       if (!apiUrl) throw new ApiError(API_CONFIGURATION_ERROR, 0)
